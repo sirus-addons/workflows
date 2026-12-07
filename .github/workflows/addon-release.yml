@@ -27,7 +27,7 @@ jobs:
         if: steps.pack.outputs.ready == 'true'
         run: |
           repo="${GITHUB_REPOSITORY#*/}"
-          zip -r "$repo" . -x '*.git*' 'README.md' 'addon-meta.yml' '.travis.yml' '.github/*' '.screenshots/*' '.vscode/*' '.idea/*'
+          zip -r "$repo" . -x '*.git*' '.editorconfig' '*/.editorconfig' 'README.md' 'addon-meta.yml' '.travis.yml' '.github/*' '.screenshots/*' '.vscode/*' '.idea/*'
       - name: Create release
         if: steps.pack.outputs.ready == 'true'
         env:
